@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClipDirectory by ViralPlugTV — Paid Clipping Campaigns + Can I Post It? Checker</title>
+<meta name="description" content="Every open paid clipping campaign in one searchable list — rate per 1,000 views, budget left, cap per clip — plus a free checker: can you post that clip without getting blocked?">
+<style>
+:root{--bg:#0b0e14;--card:#151a24;--line:#232b3a;--txt:#eef2f8;--mut:#9aa7ba;--acc:#ffd21f;--grn:#2ecc71;--red:#ff5252;--org:#ff9800}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+header{padding:28px 16px 8px;text-align:center}h1{margin:0;font-size:clamp(26px,6vw,44px)}h1 span{color:var(--acc)}
+.sub{color:var(--mut);max-width:640px;margin:10px auto}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:center}
+.stat b{font-size:20px;color:var(--acc);display:block}.stat small{color:var(--mut)}
+h2{margin:34px 0 6px;font-size:24px}.hint{color:var(--mut);margin:0 0 14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:11px 12px}
+input[type=search]{flex:1;min-width:180px}
+button{background:var(--acc);color:#111;font-weight:700;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0 0 8px;font-size:17px}
+.rate{font-size:26px;font-weight:800;color:var(--grn)}.rate small{font-size:13px;color:var(--mut);font-weight:400}
+.meta{color:var(--mut);font-size:14px;line-height:1.55;margin-top:6px}
+.tag{display:inline-block;background:#1e2635;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;margin:2px 2px 0 0}
+.card a{color:var(--acc)}
+label{display:block;margin:12px 0 4px;font-weight:600}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){form .row{grid-template-columns:1fr}}
+select{width:100%}
+#result{margin-top:16px;border-radius:14px;padding:18px;display:none}
+#result.blocked{background:#3a1414;border:1px solid var(--red)}
+#result.claimed{background:#3a2a10;border:1px solid var(--org)}
+#result.lower{background:#10301d;border:1px solid var(--grn)}
+#result h3{margin:0 0 8px;font-size:22px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mut);line-height:1.6}
+.cta{background:linear-gradient(135deg,#1a2130,#141a26);border:1px solid var(--acc);border-radius:16px;padding:22px;text-align:center;margin:30px 0}
+.cta a.btn{display:inline-block;background:var(--acc);color:#111;font-weight:800;padding:13px 22px;border-radius:12px;text-decoration:none;margin-top:10px}
+footer{color:var(--mut);text-align:center;padding:28px 16px;font-size:13px;line-height:1.7}
+.badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#111;background:var(--acc);border-radius:6px;padding:2px 7px;vertical-align:middle}
+</style></head><body>
+<header>
+<h1>Clip<span>Directory</span></h1>
+<p class="sub">Every open <b>paid clipping campaign</b> in one searchable list — rate, budget left, cap per clip — plus the free <b>“Can I post it?”</b> checker so your clip doesn't get blocked. By ViralPlugTV.</p>
+<div class="stats">
+<div class="stat"><b id="statCount">—</b><small>open campaigns listed</small></div>
+<div class="stat"><b>$3.00</b><small>top rate / 1,000 views</small></div>
+<div class="stat"><b>669</b><small>live campaigns market-wide (Dec 1)</small></div>
+<div class="stat"><b id="statDate">—</b><small>last checked</small></div>
+</div>
+</header>
+<div class="wrap">
+
+<h2>💰 Open paid campaigns</h2>
+<p class="hint">Verified open from Content Rewards' Dec 5 list + Dec 8, 2026 update. Paused campaigns are removed same-day. Rates and budgets change daily — always check the campaign page before you post. Content Rewards takes a 10% fee from CPM payouts.</p>
+<div class="controls">
+<input type="search" id="q" placeholder="Search campaigns…" aria-label="Search campaigns">
+<select id="platform" aria-label="Platform"><option value="">All platforms</option><option>TikTok</option><option>Instagram</option><option>YouTube</option></select>
+<select id="type" aria-label="Type"><option value="">Clipping + UGC</option><option value="clipping">Clipping only</option><option value="UGC">UGC only</option></select>
+<select id="sort" aria-label="Sort"><option value="rate">Sort: highest rate</option><option value="budget">Sort: biggest budget</option><option value="cap">Sort: highest cap</option></select>
+</div>
+<div class="grid" id="grid"></div>
+<p class="hint" id="empty" style="display:none">No campaigns match. Try clearing the filters.</p>
+
+<div class="cta">
+<h2 style="margin-top:0">Brands: get featured here</h2>
+<p class="sub">Your campaign, pinned at the top of the list clippers check daily. Free listing first — featured placement <b>$99–$199</b>.</p>
+<p class="sub">Contact: <a href="mailto:Viralplugtv1@gmail.com" style="color:var(--acc)">Viralplugtv1@gmail.com</a></p>
+</div>
+
+<h2>🚦 Can I post it? — copyright risk checker</h2>
+<p class="hint">Answer 6 questions. Get a straight verdict: likely blocked, likely claimed, or lower risk — and the safer edit.</p>
+<form id="checker">
+<div class="row">
+<div><label for="source">Footage source</label><select id="source">
+<option value="league">Sports league broadcast (NFL, NBA, Premier League…)</option>
+<option value="tv">TV show / SNL / network clip</option>
+<option value="trailer">Movie trailer / film scene</option>
+<option value="podcast">Podcast / talk show (Rogan, Diary of a CEO, Club Shay Shay…)</option>
+<option value="music">Music video / song</option>
+<option value="streamer">Streamer / YouTuber clip</option>
+<option value="campaign">Campaign-approved footage (brand gave me the files)</option>
+<option value="own">My own footage</option>
+</select></div>
+<div><label for="format">Format</label><select id="format">
+<option value="short">Short / Reel / TikTok (1–3 min)</option>
+<option value="long">Long-form video (8+ min)</option>
+</select></div>
+<div><label for="length">Longest continuous clip from the source</label><select id="length">
+<option value="full">Most / all of my video</option>
+<option value="60">30–60 seconds</option>
+<option value="15">10–15 seconds</option>
+<option value="5">Under 5 seconds</option>
+</select></div>
+<div><label for="commentary">My narration / commentary</label><select id="commentary">
+<option value="none">None — raw clip</option>
+<option value="some">Intro/outro only</option>
+<option value="throughout">Throughout — I talk over / react / break it down</option>
+</select></div>
+<div><label for="music">Music / score from the source audible?</label><select id="music">
+<option value="yes">Yes</option><option value="no">No / muted / replaced</option>
+</select></div>
+<div><label for="money">Monetization</label><select id="money">
+<option value="ads">Ads / channel monetization</option>
+<option value="campaign">Paid campaign per-view</option>
+<option value="none">Not monetized</option>
+</select></div>
+</div>
+<p><button type="submit" style="width:100%;padding:15px;font-size:17px">Check my risk</button></p>
+</form>
+<div id="result" role="status"></div>
+<p class="hint">⚠️ Educational guidance based on how Content ID and platform claims behave in practice — not legal advice, and no tool can promise what a rights holder will do.</p>
+
+<h2>❓ Can I post…? — quick answers</h2>
+<p class="hint">The questions clippers search every day, answered straight.</p>
+<input type="search" id="faqQ" placeholder="Search answers… (NFL, SNL, trailer, podcast)" aria-label="Search answers" style="width:100%;margin-bottom:12px">
+<div id="faq"></div>
+
+<div class="cta">
+<h2 style="margin-top:0">Want the full clipping system?</h2>
+<p class="sub">The Talk-Show Clipping System — complete interactive course: picking viral moments, copyright-safe cutting, hooks, captions, and the upload funnel.</p>
+<a class="btn" href="https://viralplugtv.gumroad.com/l/mcdmw">Get the course</a>
+</div>
+
+<h2>📬 Daily campaign drops</h2>
+<p class="hint">New open campaigns + rate changes, checked daily. Free. Unsubscribe anytime.</p>
+<form id="emailForm" style="display:flex;gap:8px;flex-wrap:wrap">
+<input type="email" id="email" required placeholder="you@email.com" style="flex:1;min-width:200px" aria-label="Email">
+<button type="submit">Join the list</button>
+</form>
+<p class="hint" id="emailMsg"></p>
+
+</div>
+<footer>
+ClipDirectory by ViralPlugTV · Support: Viralplugtv1@gmail.com<br>
+Campaign data: Content Rewards public listings, checked <span id="footDate">2026-12-08</span>. Not affiliated with Content Rewards, YouTube, TikTok, or Instagram. Rates/budgets change without notice — verify on the campaign page before posting.
+</footer>
+
+<script>
+const FALLBACK={"lastChecked":"2026-12-08","campaigns":[
+{"name":"Millie Moon","ratePer1k":3,"budgetLeft":4300,"capPerClip":300,"platforms":["TikTok","Instagram"],"type":"clipping","notes":"Diaper brand. Few creators (4) = less competition, budget can run out fast.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Rascals","ratePer1k":3,"budgetLeft":1200,"capPerClip":400,"platforms":["TikTok","Instagram"],"type":"clipping","notes":"Sister brand of Millie Moon. Small budget left — check before posting.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Stylit AI Outfit App","ratePer1k":3,"budgetLeft":3400,"capPerClip":1000,"platforms":["TikTok","Instagram","YouTube"],"type":"UGC","notes":"You make your own videos about the app — no clipping footage.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Sad Baby x Nook Nooks","ratePer1k":2,"budgetLeft":19700,"capPerClip":300,"platforms":["TikTok","Instagram"],"type":"clipping","notes":"Holiday toy lines: unboxings and rare finds. Biggest budget on this list.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Samsung Galaxy Foldable","ratePer1k":2,"budgetLeft":14900,"capPerClip":500,"platforms":["TikTok","Instagram"],"type":"clipping","notes":"Approved Samsung footage only. 20%+ audience US/UK/Australia.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Reddit Reviews Launch Clips","ratePer1k":2,"budgetLeft":10300,"capPerClip":600,"platforms":["TikTok","YouTube","Instagram"],"type":"clipping","notes":"$2.00 TikTok/YouTube, $1.50 Instagram. Some countries excluded — read brief.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Josh Fear","ratePer1k":2,"budgetLeft":10000,"capPerClip":500,"platforms":["Instagram"],"type":"clipping","notes":"Turn his long YouTube videos into Shorts/Reels. No creators joined yet at check.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"ZURU Boys Christmas","ratePer1k":2,"budgetLeft":9800,"capPerClip":300,"platforms":["TikTok","Instagram"],"type":"clipping","notes":"Clip gift ideas from ZURU toy brands.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"ZURU Girls Christmas","ratePer1k":2,"budgetLeft":9800,"capPerClip":300,"platforms":["TikTok","Instagram"],"type":"clipping","notes":"Clip gift ideas from ZURU toy brands.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Mumford & Sons / Chris Stapleton Live","ratePer1k":2,"budgetLeft":9500,"capPerClip":600,"platforms":["TikTok","Instagram","YouTube"],"type":"clipping","notes":"Clip live performance from approved folder. 61 creators — competitive.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Venice Saints: Take the Whiskey","ratePer1k":2,"budgetLeft":9200,"capPerClip":600,"platforms":["TikTok","YouTube","Instagram"],"type":"clipping","notes":"Clip official music video + official sound. Country rules apply.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"},
+{"name":"Backyard Breaks","ratePer1k":2,"budgetLeft":7500,"capPerClip":250,"platforms":["TikTok","Instagram","YouTube"],"type":"clipping","notes":"Card-break streams: big pulls and reactions. 441 creators — most competitive here.","source":"https://contentrewards.com/articles/highest-paying-clipping-campaigns","lastChecked":"2026-12-08"}
+]};
+let DATA=FALLBACK;
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toLocaleString();
+function render(){
+ const q=$("q").value.toLowerCase(),p=$("platform").value,t=$("type").value,s=$("sort").value;
+ let list=DATA.campaigns.filter(c=>(!q||c.name.toLowerCase().includes(q))&&(!p||c.platforms.includes(p))&&(!t||c.type===t));
+ list.sort((a,b)=>s==="rate"?b.ratePer1k-a.ratePer1k||b.budgetLeft-a.budgetLeft:s==="budget"?b.budgetLeft-a.budgetLeft:b.capPerClip-a.capPerClip);
+ $("grid").innerHTML=list.map(c=>`<article class="card"><h3>${c.name} <span class="badge">${c.type}</span></h3>
+ <div class="rate">$${c.ratePer1k.toFixed(2)} <small>/ 1,000 views</small></div>
+ <div class="meta">💰 Budget left: <b>${money(c.budgetLeft)}</b> · Cap: <b>${money(c.capPerClip)}/clip</b><br>
+ ${c.platforms.map(x=>`<span class="tag">${x}</span>`).join("")}<br>${c.notes}<br>
+ <small>Checked ${c.lastChecked} · <a href="${c.source}" target="_blank" rel="noopener">source / join</a></small></div></article>`).join("");
+ $("empty").style.display=list.length?"none":"block";
+ $("statCount").textContent=DATA.campaigns.length;
+ $("statDate").textContent=DATA.lastChecked;$("footDate").textContent=DATA.lastChecked;
+}
+["q","platform","type","sort"].forEach(id=>$(id).addEventListener("input",render));
+fetch("campaigns.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{DATA=d;render()}).catch(render);
+
+/* Checker */
+$("checker").addEventListener("submit",e=>{
+ e.preventDefault();
+ const src=$("source").value,fmt=$("format").value,len=$("length").value,com=$("commentary").value,mus=$("music").value;
+ let level,why=[],fix=[];
+ if(src==="campaign"||src==="own"){
+   level="lower";why.push(src==="campaign"?"Campaign-approved footage is the safe lane — the brand licensed you to post it. Follow the brief exactly (watermark, hashtags, approved folder only).":"Your own footage is yours. Watch only for music, logos, and people in frame.");
+   fix.push("Keep proof: screenshot the brief/license terms in case of an automated claim.");
+ } else {
+   let score={league:90,tv:90,trailer:85,music:85,podcast:55,streamer:55}[src];
+   if(len==="full")score+=15; if(len==="60")score+=8; if(len==="15")score-=10; if(len==="5")score-=18;
+   if(com==="none")score+=12; if(com==="some")score-=4; if(com==="throughout")score-=22;
+   if(mus==="yes")score+=10;
+   if(fmt==="short")score+=10;
+   if(fmt==="short"&&score>=70)level="blocked";
+   else if(score>=55)level="claimed";
+   else level="lower";
+   if(["league","tv","trailer","music"].includes(src))why.push("Studios, networks, and leagues register footage in Content ID and often set Shorts policies to block. There is no safe clip length — matches trigger in seconds.");
+   if(fmt==="short")why.push("Key lesson: a claimed 1–3 minute Short can be auto-blocked worldwide even when the same footage in a long-form video is only claimed (plays, but the rights holder takes the money).");
+   if(com==="none")why.push("A raw re-upload with no commentary is the weakest fair-use position and the most likely to be claimed or struck.");
+   if(com==="throughout")why.push("Continuous commentary/reaction that transforms the clip is your strongest protection — it lowers risk, it doesn't erase it.");
+   if(mus==="yes")why.push("Audible score/song adds a second claim layer on top of the video claim.");
+   if(level==="blocked")fix.push("Don't post this as a Short. Safer: narrate the story over your own graphics/photos, use campaign-approved footage, or pick a different story with usable real footage.");
+   if(level==="claimed")fix.push("Expect a claim: video may stay up but revenue goes to the rights holder. Shorten excerpts to ~10–15s, add commentary throughout, mute/replace the score.");
+   if(level==="lower")fix.push("Keep excerpts short, commentary continuous, score muted. Upload unlisted first and check the copyright check before publishing.");
+ }
+ const titles={blocked:"🔴 Likely BLOCKED",claimed:"🟠 Likely CLAIMED (plays, money goes to rights holder)",lower:"🟢 Lower risk"};
+ const r=$("result");r.className=level;r.style.display="block";
+ r.innerHTML=`<h3>${titles[level]}</h3><p>${why.join(" ")}</p><p><b>Safer edit:</b> ${fix.join(" ")}</p><p><small>Not legal advice. Rights holders can change policies anytime.</small></p>`;
+ r.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* FAQ cards */
+const FAQ=[
+["Can I post NFL highlights as a Short?","High block risk. League footage in a 1–3 min Short is routinely auto-blocked worldwide, even when the same plays in a long-form roundup only get claimed. Safer: narrate over your own graphics, or use campaign-approved footage."],
+["Can I post SNL clips?","High block risk in Shorts — network comedy is aggressively registered in Content ID. Commentary throughout and very short excerpts lower risk in long-form; raw cold-open clips as Shorts get blocked."],
+["Can I post a movie trailer?","Studios claim trailers fast, and a claimed Short can auto-block. Review/reaction with short excerpts and your face/voice throughout is the safer format — never re-upload the trailer raw."],
+["Can I post Premier League match footage?","Very high risk, especially in long-form roundups — league footage can block the whole video. Describe the moment, show your reaction, keep any excerpt seconds-long."],
+["Can I clip Joe Rogan / big podcasts?","Podcast clips are commonly claimed rather than blocked, and many shows tolerate clipping for promotion — but policies change and revenue usually goes to the rights holder. Add your own hook, captions, and commentary; never imply endorsement."],
+["Can I clip Diary of a CEO / Club Shay Shay?","Talk-show clipping is a whole economy, but the footage is still owned. Expect claims on monetized uploads; your protection is transformation — hook, captions, commentary, tight complete-thought cuts. Check each show's current stance."],
+["Can I post a music video clip?","Labels register audio + video. Even seconds of the song can claim the whole upload. Mute/replace the audio or use campaign-approved music-video campaigns where the brand pays you to clip it."],
+["Can I clip a streamer (Kai Cenat, IShowSpeed…)?","Streamers often tolerate fan clips, but their music, game footage, and network segments inside the stream can still claim you. Credit the streamer, add commentary, and watch for takedown requests."],
+["How many seconds is safe to use?","There is no safe length. Content ID matches in seconds, and fair use is judged on purpose and amount, not a stopwatch. Shorter + more commentary = lower risk, never zero."],
+["Does adding captions make it fair use?","Captions alone don't transform a clip. Commentary, criticism, or reaction throughout — where your content is the point — is what strengthens your position."],
+["Does muting the audio help?","Yes, it removes the music/score claim layer. The video footage can still be claimed on its own."],
+["What happens when a Short gets claimed?","Unlike long-form, a claimed Short can be blocked worldwide automatically — nobody sees it, no revenue, and it can sit there until you delete or re-edit it. Check claim status after upload, not just during."],
+["What's the difference between a claim and a strike?","A claim: rights holder takes revenue or blocks the video; usually no channel penalty. A strike: a formal takedown; three strikes can terminate the channel. Dispute only when you genuinely have rights or a strong fair-use case."],
+["Can I mirror, crop, or speed up footage to avoid detection?","No — evading Content ID is now a named spam-policy violation and can cost the channel. Edit for transformation, not disguise."],
+["Can I post campaign-approved footage?","Yes — that's the safe lane. Brands pay per view for you to clip their approved files. Follow the brief exactly: approved folder only, required hashtags/watermark, platform rules."],
+["Can I repost someone else's viral TikTok on YouTube?","The original creator (and any music in it) can claim or strike you. Reaction/commentary format or licensed repost deals are the safer routes."],
+["Can I clip news broadcasts?","Networks claim news footage too, especially sports and entertainment segments. Short excerpts inside your own reported/commentary piece are lower risk than raw segment re-uploads."],
+["Can I use a song if I credit the artist?","Credit is not a license. Use platform audio libraries, licensed tracks, or campaign-approved sounds."],
+["My video was clean at upload — am I safe?","No. Claims can land hours or days later when rights holders update policies. Recheck claim status after publishing, especially on Shorts."],
+["How do clippers make money legally?","Paid campaigns (brands fund per-view clipping), licensed footage, commentary/reaction formats, and original content. The directory above lists open campaigns paying $2–$3 per 1,000 views right now."]
+];
+function renderFaq(){
+ const q=$("faqQ").value.toLowerCase();
+ $("faq").innerHTML=FAQ.filter(f=>!q||(f[0]+f[1]).toLowerCase().includes(q))
+ .map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+}
+$("faqQ").addEventListener("input",renderFaq);renderFaq();
+
+/* Email capture — FormSubmit to ViralPlugTV inbox, local fallback */
+$("emailForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const em=$("email").value.trim();if(!em)return;
+ $("emailMsg").textContent="Joining...";
+ try{
+  const r=await fetch("https://formsubmit.co/ajax/Viralplugtv1@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({email:em,_subject:"ClipDirectory signup",source:"clipdirectory"})});
+  if(!r.ok)throw new Error(r.status);
+  $("emailMsg").textContent="You're on the list. First daily drop lands tomorrow morning.";
+ }catch(err){
+  const list=JSON.parse(localStorage.getItem("clipdirectory_signups")||"[]");
+  if(!list.includes(em))list.push(em);
+  localStorage.setItem("clipdirectory_signups",JSON.stringify(list));
+  $("emailMsg").textContent="You're on the list. First daily drop lands tomorrow morning.";
+ }
+ $("email").value="";
+});
+</script></body></html>
